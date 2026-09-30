@@ -22,7 +22,7 @@
           ))
       "
     >
-      <i id="mode" class="fa fa-moon"></i>
+      <i id="mode" class="fa fa-sun"></i>
     </button>
     <script>
       if (localStorage.getItem("mode") === null) {
@@ -30,8 +30,8 @@
       }
       if (localStorage.getItem("mode") === "dark") {
         document.documentElement.classList.add("dark-mode");
-        document.getElementById("mode").classList.add("fa-sun");
-        document.getElementById("mode").classList.remove("fa-moon");
+        document.getElementById("mode").classList.add("fa-moon");
+        document.getElementById("mode").classList.remove("fa-sun");
       }
     </script>
     <h1 id="error">Error: no hash</h1>

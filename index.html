@@ -36,7 +36,7 @@
           ))
       "
     >
-      <i id="mode" class="fa fa-moon"></i>
+      <i id="mode" class="fa fa-sun"></i>
     </button>
     <h2 style="display:none" id="aug16"></h2>
     <h3>Welcome to Interpret Esolangs Online</h3>
@@ -182,8 +182,8 @@
       }
       if (localStorage.getItem("mode") === "dark") {
         document.documentElement.classList.add("dark-mode");
-        document.getElementById("mode").classList.add("fa-sun");
-        document.getElementById("mode").classList.remove("fa-moon");
+        document.getElementById("mode").classList.add("fa-moon");
+        document.getElementById("mode").classList.remove("fa-sun");
       }
       if(new Date().getMonth()===7&&new Date().getDate()===16){
         document.getElementById("aug16").style.display="block";

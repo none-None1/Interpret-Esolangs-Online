@@ -11,7 +11,7 @@
       class="right"
       onclick="document.documentElement.classList.toggle('dark-mode'),document.getElementById('mode').classList.toggle('fa-sun'),document.getElementById('mode').classList.toggle('fa-moon'),localStorage.setItem('mode',localStorage.getItem('mode')=='dark'?'light':'dark')"
     >
-      <i id="mode" class="fa fa-moon"></i>
+      <i id="mode" class="fa fa-sun"></i>
     </button>
         <script>
       if (localStorage.getItem("mode") === null) {
@@ -19,8 +19,8 @@
       }
       if (localStorage.getItem("mode") === "dark") {
         document.documentElement.classList.add("dark-mode");
-        document.getElementById("mode").classList.add("fa-sun");
-        document.getElementById("mode").classList.remove("fa-moon");
+        document.getElementById("mode").classList.add("fa-moon");
+        document.getElementById("mode").classList.remove("fa-sun");
       }
     </script>
     <a href="index.html" class="back-button"><i class="fa fa-arrow-left"></i> Back</a>
