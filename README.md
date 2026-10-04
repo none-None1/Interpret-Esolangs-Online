@@ -48,6 +48,7 @@ It currently supports the following:
 * [Self-modifying Brainfuck#](https://esolangs.org/wiki/Self-modifying_Brainfuck_Sharp)
 * [SLet](https://esolangs.org/wiki/SLet)
 * [Text](https://esolangs.org/wiki/Text)
+* [Thue](https://esolangs.org/wiki/Thue)
 * [Trigbf](https://esolangs.org/wiki/Trigbf)
 * [Trigbf improved](https://esolangs.org/wiki/Trigbf_improved)
 * [Typeid](https://esolangs.org/wiki/Typeid)

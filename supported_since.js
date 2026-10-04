@@ -48,6 +48,7 @@ supported_since = {
   smbf: "2023-08-23",
   smbf_sharp: "2023-08-23",
   text: "2023-08-16",
+  thue: "2026-10-04",
   trigbf: "2026-07-28",
   trigbf_improved: "2026-07-29",
   typeid: "2026-08-19",
