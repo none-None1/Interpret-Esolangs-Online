@@ -88,6 +88,36 @@ function eightplusoneexclamationmarks(program, input) {
         throw new Error("Unmatched loop ending.");
     }
 
+    function findConditionalSeparators(code, start) {
+        let parentheses = 0;
+        let angleBrackets = 0;
+        let slash = -1;
+
+        for (let i = start + 1; i < code.length; i++) {
+            const c = code[i];
+
+            if (c === "(") parentheses++;
+            else if (c === ")") parentheses--;
+
+            else if (c === "<") angleBrackets++;
+            else if (c === ">" && angleBrackets > 0) angleBrackets--;
+
+            if (parentheses === 0 && angleBrackets === 0) {
+                if (c === "/" && slash === -1) {
+                    slash = i;
+                } else if (c === "." && slash !== -1) {
+                    return { slash, separator: i };
+                }
+            }
+        }
+
+        if (slash === -1) {
+            throw new Error("Missing / in conditional.");
+        }
+
+        throw new Error("Missing . in conditional.");
+    }
+
     function evaluateExpression(expression) {
         const source = expression.trim();
         if (!source) return "";
@@ -191,11 +221,14 @@ function eightplusoneexclamationmarks(program, input) {
 
         return {
             value: value === null
-                ? content
-                    .replace(/\\n/g, "\n")
-                    .replace(/\\r/g, "\r")
-                    .replace(/\\t/g, "\t")
-                    .replace(/\\\\/g, "\\")
+                ? content.replace(/\\([nrt\\])/g, (_, character) => {
+                    switch (character) {
+                        case "n": return "\n";
+                        case "r": return "\r";
+                        case "t": return "\t";
+                        case "\\": return "\\";
+                    }
+                })
                 : value,
             end: end + 1
         };
@@ -220,151 +253,140 @@ function eightplusoneexclamationmarks(program, input) {
     }
 
     function execute(code) {
-    let pc = 0;
+        let pc = 0;
 
-    while (pc < code.length) {
-        if (++steps > MAX_STEPS) {
-            throw new Error("Maximum execution steps exceeded.");
-        }
-
-        const c = code[pc];
-
-        if (/\s/.test(c)) {
-            pc++;
-            continue;
-        }
-
-        if (c === "!") {
-            const match = code.slice(pc + 1).match(/^\s*(《\d+》|-?(?:\d+(?:\.\d*)?|\.\d+))?/);
-            const operand = match && match[1];
-
-            const amount = operand
-                ? (operand.startsWith("《")
-                    ? Number(stack[getPosition(operand.slice(1, -1))])
-                    : Number(operand))
-                : 1;
-
-            const value = Number(getValue());
-
-            if (!Number.isFinite(value) || !Number.isFinite(amount)) {
-            throw new Error("! requires numeric values.");
-        }
-
-            stack[current] = value + amount;
-            pc += (match ? match[0].length : 0) + 1;
-            continue;
-        }
-
-        if (c === "?") {
-            const match = code.slice(pc + 1).match(/^\s*(《\d+》|-?(?:\d+(?:\.\d*)?|\.\d+))?/);
-            const operand = match && match[1];
-
-            const amount = operand
-                ? (operand.startsWith("《")
-                    ? Number(stack[getPosition(operand.slice(1, -1))])
-                    : Number(operand))
-                : 1;
-
-            const value = Number(getValue());
-
-            if (!Number.isFinite(value) || !Number.isFinite(amount)) {
-                throw new Error("? requires numeric values.");
-            }
-                
-            stack[current] = value - amount;
-            pc += (match ? match[0].length : 0) + 1;
-            continue;
-        }
-
-        if (c === "《") {
-            const match = code.slice(pc).match(/^《(\d+)》/);
-
-            if (!match) {
-                throw new Error("Invalid stack position.");
+        while (pc < code.length) {
+            if (++steps > MAX_STEPS) {
+                throw new Error("Maximum execution steps exceeded.");
             }
 
-            current = getPosition(Number(match[1]));
-            pc += match[0].length;
-            continue;
-        }
+            const c = code[pc];
 
-        if (c === ";") {
-            output += String(getValue());
-            pc++;
-            continue;
-        }
-
-        if (c === "#") {
-            duplicate();
-            pc++;
-            continue;
-        }
-
-        if (c === "^") {
-            pop();
-            pc++;
-            continue;
-        }
-
-        if (c === "°") {
-            push(input);
-            pc++;
-            continue;
-        }
-
-        if (c === "(") {
-            const parsed = parseValue(code, pc);
-            push(parsed.value);
-            pc = parsed.end;
-            continue;
-        }
-
-        if (c === "§") {
-            const match = code.slice(pc).match(/^§\s*(\d+(?:\.\d+)?)\s*§/);
-
-            if (!match) {
-                throw new Error("Invalid delay; expected §seconds§.");
+            if (/\s/.test(c)) {
+                pc++;
+                continue;
             }
 
-            const milliseconds = Number(match[1]) * 1000;
+            if (c === "!") {
+                const match = code.slice(pc + 1).match(/^\s*(《\d+》|-?(?:\d+(?:\.\d*)?|\.\d+))?/);
+                const operand = match && match[1];
 
-            if (milliseconds > 60000) {
-                throw new Error("Delay cannot exceed 60 seconds.");
+                const amount = operand
+                    ? (operand.startsWith("《")
+                        ? Number(stack[getPosition(operand.slice(1, -1))])
+                        : Number(operand))
+                    : 1;
+
+                const value = Number(getValue());
+
+                if (!Number.isFinite(value) || !Number.isFinite(amount)) {
+                    throw new Error("! requires numeric values.");
+                }
+
+                stack[current] = value + amount;
+                pc += (match ? match[0].length : 0) + 1;
+                continue;
             }
 
-            const until = Date.now() + milliseconds;
+            if (c === "?") {
+                const match = code.slice(pc + 1).match(/^\s*(《\d+》|-?(?:\d+(?:\.\d*)?|\.\d+))?/);
+                const operand = match && match[1];
+
+                const amount = operand
+                    ? (operand.startsWith("《")
+                        ? Number(stack[getPosition(operand.slice(1, -1))])
+                        : Number(operand))
+                    : 1;
+
+                const value = Number(getValue());
+
+                if (!Number.isFinite(value) || !Number.isFinite(amount)) {
+                    throw new Error("? requires numeric values.");
+                }
+
+                stack[current] = value - amount;
+                pc += (match ? match[0].length : 0) + 1;
+                continue;
+            }
+
+            if (c === "《") {
+                const match = code.slice(pc).match(/^《(\d+)》/);
+
+                if (!match) {
+                    throw new Error("Invalid stack position.");
+                }
+
+                current = getPosition(Number(match[1]));
+                pc += match[0].length;
+                continue;
+            }
+
+            if (c === ";") {
+                output += String(getValue());
+                pc++;
+                continue;
+            }
+
+            if (c === "#") {
+                duplicate();
+                pc++;
+                continue;
+            }
+
+            if (c === "^") {
+                pop();
+                pc++;
+                continue;
+            }
+
+            if (c === "°") {
+                push(input);
+                pc++;
+                continue;
+            }
+
+            if (c === "(") {
+                const parsed = parseValue(code, pc);
+                push(parsed.value);
+                pc = parsed.end;
+                continue;
+            }
+
+            if (c === "§") {
+                const match = code.slice(pc).match(/^§\s*(\d+(?:\.\d+)?)\s*§/);
+
+                if (!match) {
+                    throw new Error("Invalid delay; expected §seconds§.");
+                }
+
+                const milliseconds = Number(match[1]) * 1000;
+
+                if (milliseconds > 60000) {
+                    throw new Error("Delay cannot exceed 60 seconds.");
+                }
+
+                const until = Date.now() + milliseconds;
+
                 while (Date.now() < until) {
-                /* synchronous delay */
+                    /* synchronous delay */
+                }
+
+                pc += match[0].length;
+                continue;
             }
 
-            pc += match[0].length;
-            continue;
-        }
+            if (c === ":") {
+                const { slash, separator } = findConditionalSeparators(code, pc);
 
-        if (c === ":") {
-            const slash = code.indexOf("/", pc + 1);
+                const expected = parseExpected(code.slice(pc + 1, slash));
 
-        if (slash < 0) {
-            throw new Error("Missing / in conditional.");
-        }
+                const branch = sameValue(getValue(), expected)
+                    ? code.slice(slash + 1, separator)
+                    : code.slice(separator + 1);
 
-        const separator = code.indexOf(".", slash + 1);
-
-        if (separator < 0) {
-            throw new Error("Missing . in conditional.");
-        }
-
-        const expected = parseExpected(code.slice(pc + 1, slash));
-
-        const branch = sameValue(getValue(), expected)
-            ? code.slice(slash + 1, separator)
-            : code.slice(separator + 1);
-
-        execute(branch);
-
-        pc = code.length;
-        continue;
-    }
+                execute(branch);
+                return;
+            }
 
             if (c === '"') {
                 const marker = code.slice(pc).match(/^"(\d+)\s*=\s*(.*?)\s*=/);
