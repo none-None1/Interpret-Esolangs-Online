@@ -303,46 +303,41 @@ function eightplusoneexclamationmarks(program, input) {
                 continue;
             }
 
-            if (c === "!") {
-                const match = code.slice(pc + 1).match(/^\s*(《\d+》|-?(?:\d+(?:\.\d*)?|\.\d+))?/);
-                const operand = match && match[1];
+if (c === "!" || c === "?") {
+    const command = c;
 
-                const amount = operand
-                    ? (operand.startsWith("《")
-                        ? Number(stack[getPosition(operand.slice(1, -1))])
-                        : Number(operand))
-                    : 1;
+    const match = code.slice(pc + 1).match(
+        /^(《\d+》|-?(?:\d+(?:\.\d*)?|\.\d+))/
+    );
+
+    if (!match) {
+        throw new Error("Missing value and second " + command);
+    }
+
+                const operand = match[1];
+
+                const amount = operand.startsWith("《")
+                    ? Number(stack[getPosition(operand.slice(1, -1))])
+                    : Number(operand);
+
+                const secondIndex = pc + 1 + match[0].length;
+
+                if (code[secondIndex] !== command) {
+                    throw new Error("Missing second " + command);
+                }
 
                 const value = Number(getValue());
 
                 if (!Number.isFinite(value) || !Number.isFinite(amount)) {
-                    throw new Error("! requires numeric values.");
+                    throw new Error(command + " requires numeric values.");
                 }
 
-                stack[current] = value + amount;
-                pc += (match ? match[0].length : 0) + 1;
-                continue;
-            }
+                stack[current] = command === "!"
+                    ? value + amount
+                    : value - amount;
 
-            if (c === "?") {
-                const match = code.slice(pc + 1).match(/^\s*(《\d+》|-?(?:\d+(?:\.\d*)?|\.\d+))?/);
-                const operand = match && match[1];
-
-                const amount = operand
-                    ? (operand.startsWith("《")
-                        ? Number(stack[getPosition(operand.slice(1, -1))])
-                        : Number(operand))
-                    : 1;
-
-                const value = Number(getValue());
-
-                if (!Number.isFinite(value) || !Number.isFinite(amount)) {
-                    throw new Error("? requires numeric values.");
-                }
-
-                stack[current] = value - amount;
-                pc += (match ? match[0].length : 0) + 1;
-                continue;
+                pc = secondIndex + 1;
+                    continue;
             }
 
             if (c === "《") {
