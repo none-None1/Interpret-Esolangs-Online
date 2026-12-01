@@ -186,10 +186,17 @@ function eightplusoneexclamationmarks(program, input) {
     function parseValue(code, start) {
         const end = findClosing(code, start, "(", ")");
         const content = code.slice(start + 1, end);
+
         const value = evaluateExpression(content);
 
         return {
-            value: value === null ? content : value,
+            value: value === null
+                ? content
+                    .replace(/\\n/g, "\n")
+                    .replace(/\\r/g, "\r")
+                    .replace(/\\t/g, "\t")
+                    .replace(/\\\\/g, "\\")
+                : value,
             end: end + 1
         };
     }
