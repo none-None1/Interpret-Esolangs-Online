@@ -60,6 +60,7 @@
       });
     </script>
     <!-- Script for esolangs -->
+    <script defer src="eightplusoneexclamationmarks.js"></script>
     <script defer src="abcdxyz.js"></script>
     <script defer src="actionlang.js"></script>
     <script defer src="alphuck.js"></script>
@@ -72,6 +73,7 @@
     <script defer src="brainfeed.js"></script>
     <script defer src="brainflak.js"></script>
     <script defer src="brainfuck.js"></script>
+    <script defer src="brainluck.js"></script>
     <script defer src="bx.js"></script>
     <script defer src="ccccc.js"></script>
     <script defer src="chicken.js"></script>
@@ -119,6 +121,7 @@
     <code id="pysout" style="display: none"></code>
     <code id="pyserr" style="display: none"></code>
     <select id="lang">
+      <option>!!!!!!!! !</option>
       <option>6</option>
       <option>ABCDXYZ</option>
       <option>ActionLang</option>
@@ -133,6 +136,7 @@
       <option>!!brainfeed</option>
       <option>brainfuck</option>
       <option>Brainfuck extended</option>
+      <option>Brainluck</option>
       <option>ccc:cc (Add 'v' before code to enable verbose mode)</option>
       <option>Chicken</option>
       <option>&gt;&lt;x&gt;</option>
@@ -205,6 +209,7 @@
             await window.wasmReady;
           }
           funcs["\u203a*&\u00ab&^"] = galax;
+          funcs["!!!!!!!! !"] = eightplusoneexclamationmarks;
           funcs["6"] = six;
           funcs["ABCDXYZ"] = abcdxyz;
           funcs["ActionLang"] = actionlang;
@@ -219,6 +224,7 @@
           funcs["Brain-Flak (Add 'a' before code to enable ASCII mode)"] = brainflak;
           funcs["brainfuck"] = brainfuck;
           funcs["Brainfuck extended"] = bx;
+          funcs["Brainluck"] = brainluck;
           funcs["ccc:cc (Add 'v' before code to enable verbose mode)"] = ccccc;
           funcs["Chicken"] = chicken;
           funcs["><x>"] = dead_fish;
@@ -432,7 +438,7 @@
       title="Upload a local file to the webpage"
     />
     <br />
-    <a href="https://github.com/none-None1/Interpret-Esolangs-Online"
+    <a href="https://github.com/yoshifan66/Interpret-Esolangs-Online/"
       >The source code</a
     >
     of this webpage.

@@ -1,6 +1,7 @@
 Interpret Esolangs Online is a webpage that can execute esoteric languages online.
 
 It currently supports the following:
+* [!!!!!!!! !](https://esolangs.org/wiki/!!!!!!!!_!)
 * [6](https://esolangs.org/wiki/6)
 * [ABCDXYZ](https://esolangs.org/wiki/ABCDXYZ)
 * [ActionLang](https://esolangs.org/wiki/ActionLang)
@@ -15,6 +16,7 @@ It currently supports the following:
 * [Brain-Flak](https://esolangs.org/wiki/Brain-Flak)
 * [brainfuck](https://esolangs.org/wiki/brainfuck)
 * [Brainfuck extended](https://esolangs.org/wiki/Bx)
+* [Brainluck](https://esolangs.org/wiki/Brainluck)
 * [Ccc:cc](https://esolangs.org/wiki/Ccc:cc)
 * [Chicken](https://esolangs.org/wiki/Chicken)
 * [&gt;&lt;x&gt;](https://esolangs.org/wiki/Dead_fish)
