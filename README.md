@@ -16,6 +16,7 @@ It currently supports the following:
 * [Brain-Flak](https://esolangs.org/wiki/Brain-Flak)
 * [brainfuck](https://esolangs.org/wiki/brainfuck)
 * [Brainfuck extended](https://esolangs.org/wiki/Bx)
+* [Brainluck](https://esolangs.org/wiki/Brainluck)
 * [Ccc:cc](https://esolangs.org/wiki/Ccc:cc)
 * [Chicken](https://esolangs.org/wiki/Chicken)
 * [&gt;&lt;x&gt;](https://esolangs.org/wiki/Dead_fish)
