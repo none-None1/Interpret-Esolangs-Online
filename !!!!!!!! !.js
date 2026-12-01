@@ -7,7 +7,7 @@
  * Created by Yoshifan66 (all lowercase)
  */
 
-function yoshifan66(program, input) {
+function !!!!!!!! !(program, input) {
     const stack = [0];
     let current = 0;
     let output = "";
