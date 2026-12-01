@@ -88,25 +88,61 @@ function eightplusoneexclamationmarks(program, input) {
         throw new Error("Unmatched loop ending.");
     }
 
+    // Finds the / and . belonging to the current conditional.
+    // Nested conditionals are skipped.
     function findConditionalSeparators(code, start) {
         let parentheses = 0;
         let angleBrackets = 0;
+        let conditionalDepth = 1;
         let slash = -1;
 
         for (let i = start + 1; i < code.length; i++) {
             const c = code[i];
 
-            if (c === "(") parentheses++;
-            else if (c === ")") parentheses--;
+            if (c === "(") {
+                parentheses++;
+                continue;
+            }
 
-            else if (c === "<") angleBrackets++;
-            else if (c === ">" && angleBrackets > 0) angleBrackets--;
+            if (c === ")") {
+                parentheses--;
+                continue;
+            }
 
-            if (parentheses === 0 && angleBrackets === 0) {
-                if (c === "/" && slash === -1) {
+            if (c === "<") {
+                angleBrackets++;
+                continue;
+            }
+
+            if (c === ">" && angleBrackets > 0) {
+                angleBrackets--;
+                continue;
+            }
+
+            if (parentheses !== 0 || angleBrackets !== 0) {
+                continue;
+            }
+
+            if (c === ":") {
+                conditionalDepth++;
+                continue;
+            }
+
+            if (c === "/") {
+                if (conditionalDepth === 1 && slash === -1) {
                     slash = i;
-                } else if (c === "." && slash !== -1) {
-                    return { slash, separator: i };
+                }
+                continue;
+            }
+
+            if (c === ".") {
+                if (conditionalDepth > 1) {
+                    conditionalDepth--;
+                } else if (conditionalDepth === 1 && slash !== -1) {
+                    return {
+                        slash,
+                        separator: i
+                    };
                 }
             }
         }
