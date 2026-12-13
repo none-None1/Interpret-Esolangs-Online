@@ -34,7 +34,9 @@ function execute(code,ccode,input,mainfunct,packages){
     z=document.createElement('script');
     z['type']='py';
     if(packages){
-        z.setAttribute('config',JSON.stringify({'packages':packages}));
+        z.setAttribute('config',JSON.stringify({'packages':packages,'interpreter':'https://fastly.jsdelivr.net/pyodide/v314.0.3/full/pyodide.mjs'}));
+    }else{
+        z.setAttribute('config',JSON.stringify({'interpreter':'https://fastly.jsdelivr.net/pyodide/v314.0.3/full/pyodide.mjs'}));
     }
     z.textContent=code;
     document.body.appendChild(z);
